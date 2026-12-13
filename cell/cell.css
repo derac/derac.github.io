@@ -3,17 +3,21 @@ body { margin:0; background:#0c1010 url(mineral.webp) center/cover; height:100dv
 canvas { width:100%; height:100%; display:block; touch-action:none; cursor:crosshair }
 header,#controls { display:flex; align-items:center; padding:5px; gap:3px }
 header { position:fixed; left:max(14px,env(safe-area-inset-left)); top:max(14px,env(safe-area-inset-top)) }
-h1 { font:italic 26px Georgia,serif; margin:0 12px 0 3px }
+h1 { font:700 19px Syncopate,sans-serif;text-transform:uppercase;color:var(--mint);text-shadow:0 0 9px #48e5a788; margin:0 12px 0 3px }
 main,#fallback { position:fixed; bottom:max(18px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%) }
 #fallback { width:min(340px,94vw);padding:16px }
 #play { color:var(--slate); background:var(--mint) }
 button svg { width:21px; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round }
 .ink {display:flex; align-items:center; gap:6px; padding:0 7px; margin-inline:3px; border-inline:1px solid var(--line)}
 .ink span { width:17px; height:17px; border-radius:50%; background:linear-gradient(130deg,#163980,#d9eeff,#fb9c04) }
-.ink select { font-size:14px }
+.ink select { font:14px var(--mono) }
 option { background:var(--slate) }
-#settings { position:absolute; right:0; bottom:calc(100% + 10px); width:265px; padding:16px }
+#settings { position:absolute; right:0; bottom:calc(100% + 10px); width:min(295px,94vw); padding:16px }
 #settings label { display:flex; justify-content:space-between; align-items:center; height:40px }
-input { accent-color:var(--mint) }
+input { accent-color:var(--mint); cursor:pointer; width:58% }
 #meter { display:block; color:var(--mint); margin-top:10px; padding-top:12px; border-top:1px solid var(--line);font:12px var(--mono) }
 @media(max-width:350px) { .ink span {display:none} .ink {padding:0 3px} }
+#settings .fps input { width:44% }
+#goal { min-width:6ch; color:var(--mint); text-align:right }
+#target { touch-action:pan-y }
+#meter { letter-spacing:.03em }

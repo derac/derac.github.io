@@ -16,23 +16,23 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #101a26;
-  --surface: #142233;
-  --ink: #edf4fb;
-  --muted: #b3c4d6;
-  --stroke: #3b5269;
-  --raised: #1c3045;
-  --hover: #29435d;
-  --navy: #101d2b;
-  --link: #a4d2ff;
-  --action: #245da0;
-  --focus: #9ad3ff;
-  --map-bg: #202b35;
+  --bg: #000906;
+  --surface: #041611;
+  --ink: #daffef;
+  --muted: #96cbb5;
+  --stroke: #265040;
+  --raised: #092319;
+  --hover: #123e2c;
+  --navy: #010e0b;
+  --link: #73ffca;
+  --action: #116749;
+  --focus: #be8cff;
+  --map-bg: #0d211f;
   --warning-bg: #322919;
   --warning-ink: #ffde96;
   --success: #9fe2ba;
   --error: #ffb6a8;
-  --control-border: #67839f;
+  --control-border: #549682;
 }
 
 .top { justify-content: flex-start; }
@@ -50,7 +50,7 @@
 }
 .theme-toggle:hover { background: #365878; }
 .theme-toggle[aria-pressed="false"] { color: #ffda89; }
-.top :focus-visible { outline-color: #9ad3ff; }
+.top :focus-visible { outline-color: #be8cff; }
 button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
@@ -211,3 +211,9 @@ a { color: var(--link); }
   .detailbody .kv .val { font-size: .875rem; }
   .sidebar .footnote { font-size: .8125rem; }
 }
+@font-face { font-family:Syncopate; font-weight:700; font-display:swap; src:url(/assets/fonts/syncopate-bold.woff2) format('woff2') }
+[data-theme="dark"] .top { background:#010e0b; border-bottom:1px solid #39785f }
+[data-theme="dark"] .brand h1 { font:700 clamp(12px,1.25vw,18px)/1.22 Syncopate,sans-serif; text-transform:uppercase; letter-spacing:-.045em; color:#76ffcb; text-shadow:0 0 8px #48ffcd66 }
+[data-theme="dark"] .emblem { background:#71ffcb; color:#02110d; border-radius:3px }
+[data-theme="dark"] .emblem svg { fill:currentColor }
+[data-theme="dark"] .panel h2 { font-family:ui-monospace,monospace; color:var(--link) }

@@ -175,7 +175,7 @@ export function saveLocalSettings(settings) {
   try {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   } catch {
-    // Ignore quota or privacy-mode failures; the app remains usable.
+
   }
 }
 

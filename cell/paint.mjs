@@ -35,6 +35,11 @@ float cloud(vec2 p){
   }
   return f;
 }
+vec3 regions(vec2 p){
+  vec2 q=vec2(noise(4.*p),noise(5.*p+3.));
+  vec2 st=p+.15*q;
+  return vec3(noise(3.8*st),noise(6.*st-7.),noise(12.*st+15.))-.5;
+}
 `;
 
 export const initial = header + `
@@ -48,30 +53,38 @@ void main(){
 export const evolve = header + `
 uniform sampler2D past;
 uniform vec3 brush;
-uniform float flow, variation;
+uniform float flow, variation, phase;
 void main(){
   vec2 dx=vec2(1./size.x,0), dy=vec2(0,1./size.y);
   vec2 p=.5+(uv-.5)*(1.-flow*.00013);
+  vec2 drift=vec2(sin(phase*1.3+uv.y*6.8),cos(phase+uv.x*5.));
+  vec3 local=regions(uv+.072*drift);
   vec4 memory=texture(past,.5+(p-.5)*.974);
   vec4 a=texture(field,p-dx), b=texture(field,p+dx);
   vec4 c=texture(field,p-dy), d=texture(field,p+dy);
-  // Transport fine structures along boundaries of the slower fields.
+
   vec4 s=texture(field,p+vec2((d.y-c.y)+(d.x-c.x)*.18,
                               (a.y-b.y)+(a.x-b.x)*.18)*flow*.55/size);
   vec4 lap=(a+b+c+d)*.25-s;
   vec4 h=tanh(memory*2.)*variation;
-  // Two excitable pairs. Each column feeds all four reaction rates.
+
+  float climate=tanh(variation*(4.*local.x+2.*local.z+.6*h.y));
+  float births=tanh(variation*(4.*local.y+local.x-1.2*h.w));
   mat4 rates=mat4(
-    .062+.016*h.z, .011, .009*h.x, .0016,
+    .062+.014*h.z+.016*births, .011+.003*births, .009*h.x, .0016,
     -.085, -.012+.003*h.w, -.011, .002*h.x,
-    .008*h.z, .002*h.z, .106+.039*h.x-.043*h.y, .027,
+    .008*h.z, .002*h.z, .108+.028*h.x-.031*h.y+.023*climate, .027,
     .015, -.003, -.195, -.036+.007*h.y);
   vec4 reaction=rates*s;
   reaction.xz-=vec2(.073,.176)*s.xz*s.xz*s.xz;
   reaction.xz+=.003*h.yw;
-  reaction.x+=.005*(noise(p*size*.034)-.5);
-  reaction.z+=.004*(noise(uv*size*.41)-.5);
-  vec4 next=s+lap*vec4(.29,.92,.076,.90)+reaction;
+  reaction.x+=.009*climate+.005*births+.006*(noise(p*size*.034)-.5);
+  reaction.z+=.009*births+.007*(noise(uv*size*.41)-.5);
+  vec4 farField=texture(past,uv+vec2(3.*h.z,4.*h.x)/size);
+  reaction.z+=.015*(farField.y-memory.y);
+  reaction.x+=.007*(farField.w-memory.w);
+  reaction.x+=.012*h.z*h.z-.002;
+  vec4 next=s+lap*vec4(.31-.15*births,.88,.097-.035*climate,.90)+reaction;
   if(brush.z>0.){
     vec2 v=(uv-brush.xy)*size/min(size.x,size.y);
     float paint=exp(-dot(v,v)*780.)*brush.z;
@@ -83,8 +96,8 @@ void main(){
 export const display = header + `
 uniform int ink;
 vec3 pigments(float u){
-  vec3 a=vec3(.033,.025,.08), b=vec3(.24,.33,.70), c=vec3(.56,.83,.98),
-       d=vec3(1.,.97,.86), e=vec3(.93,.68,.23), f=vec3(.36,.22,.18);
+  vec3 a=vec3(.067,.042,.104), b=vec3(.25,.37,.62), c=vec3(.69,.89,1.),
+       d=vec3(1.,.97,.86), e=vec3(.93,.68,.23), f=vec3(.35,.21,.14);
   if(ink==1){
     a=vec3(.04,.025,.095); b=vec3(.33,.08,.36); c=vec3(1.,.35,.33);
     d=vec3(1.,.91,.65); e=vec3(.41,.8,.72); f=vec3(.02,.23,.35);
@@ -100,14 +113,30 @@ vec3 pigments(float u){
 }
 void main(){
   vec4 s=texture(field,uv);
-  float v=.43*s.x+.24*s.z+.78*s.y-.34*s.w;
-  float veins=sin(24.*v+3.2*s.z);
-  float elevation=v+.016*veins+.008*sin(v*68.);
+  vec3 r=regions(uv);
+  float v=(.32+.16*r.y)*s.x+(.21-.12*r.x)*s.z+.63*s.y-.29*s.w;
+  float stain=.44*r.x-.47*r.y+.27*r.z;
+  float veinMap=v+.31*stain;
+  float veins=sin(24.*veinMap+3.2*s.z);
+  float wall=exp(-115.*s.x*s.x);
+  float outline=exp(-150.*(s.x+.155)*(s.x+.155));
+  float elevation=.068*wall+v+.016*veins+.008*sin(v*68.);
   vec2 slope=vec2(dFdx(elevation),dFdy(elevation));
   vec3 n=normalize(vec3(slope*min(size.x,size.y)*.043,1.));
   float light=dot(n,normalize(vec3(-.48,.57,.87)));
-  vec3 base=pigments(.33+v+.046*veins+.015*sin(78.*v));
-  vec3 color=base*(.85+.31*light)+.45*pow(max(0.,light),19.);
-  color+=.052*(hash(gl_FragCoord.xy)-.5);
+  vec3 base=pigments(.38+v+stain+.04*veins+.018*sin(78.*veinMap));
+  vec3 wash=pigments(.32+.38*s.z+stain+.7*s.w);
+  base=mix(base,wash,.23+.28*r.z);
+  if(ink==0){
+    float patina=smoothstep(-.16,.32,r.y+r.z*.4);
+    base=mix(base,base.bgr,.2*patina);
+    base+=vec3(.006,.09,.012)*smoothstep(-.24,.32,r.z);
+    base=mix(base,vec3(.96,.97,.96),.19*smoothstep(-.2,.3,s.z));
+  }
+  base=mix(base,ink==3?vec3(.04):vec3(.044,.026,.106),outline*.72);
+  base+=wall*vec3(.24);
+  vec3 color=base*(.87+.34*light)+.45*pow(max(0.,light),19.);
+  color=(color-.44)*1.15+.44;
+  color+=.10*(hash(gl_FragCoord.xy)-.5);
   frag=vec4(color,1.);
 }`;

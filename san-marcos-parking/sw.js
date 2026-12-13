@@ -1,5 +1,5 @@
 const PREFIX = 'san-marcos-parking:' + self.registration.scope + ':';
-const SHELL = PREFIX + 'v2';
+const SHELL = PREFIX + 'v3';
 const SHELL_FILES = [
   './',
   './index.html',

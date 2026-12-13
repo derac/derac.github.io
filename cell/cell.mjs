@@ -34,7 +34,7 @@ function pause(value) {
 function frame(now) {
   if (document.hidden || !painting) return;
   if (dirty || (playing && clock.tick(now))) {
-    const busy = painting.render(playing ? clock.steps : Number(params.brush[2]>0),params);
+    const busy = painting.render(playing ? clock.iterations() : Number(params.brush[2]>0),params);
     dirty = false;
     if (pointer === undefined) params.brush[2] = 0;
     if (playing) {
@@ -96,6 +96,10 @@ function start() {
   for (const key of ['flow','variation']) $(key).oninput = () => {
     params[key] = +$(key).value;
     clock.limit = undefined;
+  };
+  $('target').oninput = () => {
+    $('goal').value = $('target').value+' fps';
+    $('target').setAttribute('aria-valuetext',$('goal').value);
   };
   $('target').onchange = () => {
     clock.retune(+$('target').value);

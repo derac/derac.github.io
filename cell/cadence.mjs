@@ -1,5 +1,5 @@
-// Choose a pixel budget with hysteresis. Ignore time spent in hidden tabs.
-// Cost scales with pixels and passes. Keep the chemistry at 60 steps/sec.
+
+
 export class Cadence {
   constructor(target = 30, pixels = 480000) {
     this.pixels = pixels;
@@ -11,13 +11,20 @@ export class Cadence {
     this.limit = undefined;
     this.probes = 0;
     this.period = 1000 / target;
-    this.steps = 60 / target;
+
     this.reset();
   }
   reset() {
     this.due = null;
+    this.credit = 0;
     this.start = null;
     this.frames = this.overruns = this.good = 0;
+  }
+  iterations() {
+    this.credit += 60;
+    const count = Math.floor(this.credit / this.target);
+    this.credit -= count * this.target;
+    return count;
   }
   tick(now) {
     if (this.due == null || now - this.due > 1000) this.due = now;
@@ -40,11 +47,11 @@ export class Cadence {
     this.good = fast ? this.good + 1 : 0;
     if (slow) {
       this.pixels = Math.max(48000, this.pixels * Math.max(.5, Math.min(.78, fps / this.target)));
-      // Do not continuously probe a resolution the GPU has already rejected.
+
       this.limit = this.pixels;
       this.probes = 0;
     } else if (this.good >= 2) {
-      // Let a transient slowdown recover after a sustained run on time.
+
       if (++this.probes >= 8) this.limit = undefined;
       this.pixels = Math.min(maxPixels, this.limit ?? Infinity, this.pixels * 1.28);
       this.good = 0;

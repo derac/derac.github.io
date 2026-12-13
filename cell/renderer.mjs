@@ -18,7 +18,7 @@ export function createRenderer(canvas) {
     gl.attachShader(id, shader(gl.FRAGMENT_SHADER, source));
     gl.linkProgram(id);
     if (!gl.getProgramParameter(id, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(id));
-    const keys = ['size','seed','past','flow','variation','brush','ink'];
+    const keys = ['size','seed','past','flow','variation','phase','brush','ink'];
     const uniforms = Object.fromEntries(keys.map(key => [key,gl.getUniformLocation(id,key)]));
     return () => {
       gl.useProgram(id);
@@ -28,7 +28,7 @@ export function createRenderer(canvas) {
     };
   }
   const init = program(initial), step = program(evolve), color = program(display);
-  let ring = [], seed = .47, fence;
+  let ring = [], seed = .47, age = 0, fence;
 
   function target() {
     const texture = gl.createTexture();
@@ -42,7 +42,6 @@ export function createRenderer(canvas) {
     return { texture, buffer };
   }
 
-  // Linear blit resizes all time slices together, including the lagged sample.
   function resize(width,height) {
     if (ring.length && canvas.width === width && canvas.height === height) return;
     const w = canvas.width, h = canvas.height;
@@ -65,6 +64,7 @@ export function createRenderer(canvas) {
   }
   function reset(value) {
     seed = value;
+    age = 0;
     init();
     draw(ring[0].buffer);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER,ring[0].buffer);
@@ -79,7 +79,7 @@ export function createRenderer(canvas) {
   function render(iterations, { ink, flow, variation, brush }) {
     const busy = fence && gl.getSyncParameter(fence,gl.SYNC_STATUS) === gl.UNSIGNALED;
     if (fence) gl.deleteSync(fence);
-    // Drop work when a previous frame is still queued instead of building latency.
+
     if (busy && iterations && !brush[2]) iterations = 0;
     const u = step();
     gl.uniform1i(u.past,1);
@@ -87,6 +87,7 @@ export function createRenderer(canvas) {
     gl.uniform1f(u.variation,variation);
     gl.uniform3fv(u.brush,brush);
     for (let i=0;i<iterations;i++) {
+      gl.uniform1f(u.phase, age++ * .0014);
       bind(0,ring[0]);
       bind(1,ring[1]);
       const next = ring.pop();

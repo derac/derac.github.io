@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101416">
   <title>Cell · derac</title>
   <link rel="icon" href="favicon.svg">
-  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/terminal.css">
   <link rel="stylesheet" href="cell.css">
 </head>
 <body>
@@ -31,20 +31,19 @@
     <section id="settings" class="slab" hidden aria-label="Adjust">
       <label>Flow<input type="range" min="0" max="1.6" step=".01" value=".77" id="flow"></label>
       <label>Variation<input type="range" min="0" max="1.6" step=".01" value="1" id="variation"></label>
-      <label>Target<select id="target"><option value="15">15 fps</option><option value="20">20 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select></label>
+      <label class="fps">Target <input id="target" type="range" min="10" max="60" step="1" value="30" aria-label="Target frames per second"><output for="target" id="goal">30 fps</output></label>
       <output id="meter"></output>
     </section>
   </main>
   <dialog class="studio-guide" aria-labelledby="guide-title">
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2 id="guide-title">Cell</h2>
-    <p>Four fields diffuse and react, leaving seams of color. Drag to stir them. Roll the die for a new pattern.</p>
-    <p>Space pauses. S saves a still. Adjust the frame target for finer detail or smoother motion.</p>
-    <a href="studio.html">Older experiments &amp; saved states ↗</a>
+    <p>Cells grow different patterns in each region. Drag to stir the pigments. Roll the die for a new pattern.</p>
+    <p>Space pauses. S saves a still. Lower the fps target for finer detail. Raise it for smoother motion.</p>
   </dialog>
-  <p id="fallback" class="slab" hidden>Live painting needs WebGL 2. <a href="studio.html">Open the CPU studio ↗</a></p>
+  <p id="fallback" class="slab" hidden>Live painting needs WebGL 2. <a href="/visual-art/">Visual art ↗</a></p>
   <noscript><p class="slab">Enable JavaScript to paint.</p></noscript>
-  <script type="module" src="/studio.mjs"></script>
+  <script type="module" src="help.mjs"></script>
   <script type="module" src="cell.mjs"></script>
 </body>
 </html>

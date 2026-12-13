@@ -1,0 +1,60 @@
+* { box-sizing:border-box }
+body { margin:0; background:#061e22; color:#140e08 }
+a { color:inherit; text-decoration:none }
+img { display:block; width:100%; height:100%; object-fit:cover; user-select:none; -webkit-user-drag:none }
+.sky,.sky div { position:fixed; inset:-5%; pointer-events:none }
+.sky { background:url(sky.webp) center/cover; z-index:-1 }
+.sky div { position:absolute; background:url(mist.webp) center/cover }
+main {
+  display:grid; justify-items:center; align-content:center; min-height:100svh;
+  gap:clamp(32px,5svh,60px); padding:72px 14px 40px;
+}
+.business {
+  position:relative; width:min(80vw,clamp(245px,39svh,400px)); aspect-ratio:1662/946;
+  box-shadow:0 1px 1px #bfb9a3,0 4px 6px #0a1b204d,0 18px 34px #06162561;
+}
+.business a:first-child { display:block; height:100% }
+.email { position:absolute; inset:6% auto auto 3%; width:38%; height:20% }
+nav {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(20px,4vw,56px); width:min(92vw,clamp(544px,77svh,850px));
+}
+.card { display:block; width:100%; position:relative; aspect-ratio:63/88; perspective:1200px; transform:rotate(-2deg); border-radius:4% }
+.card:nth-child(2) { transform:rotate(2deg) }
+.face {
+  position:absolute; inset:0; container-type:inline-size; border-radius:4% / 2.9%;
+  background:#130f0b url(frame.webp) center/100% 100% no-repeat;
+  box-shadow:0 2px 1px #150d08,0 6px 7px #01070961,0 22px 27px #020d14a1;
+  font-family:Georgia,"Times New Roman",serif;
+}
+.face>* { position:absolute; left:11.1%; width:77.8%; margin:0 }
+.art { top:9.65%; height:44.7%; overflow:hidden; background:#101813 }
+.art .weave { width:365%; height:210%; object-position:0 51%; transform:translate(-1%,-24%) }
+h2,.type {
+  display:flex; align-items:center; justify-content:space-between;
+  text-shadow:0 1px #fff5; font-weight:bold; background:#efdfbf;
+  background:linear-gradient(100deg,#e2cda5,#f3e6ce 52%,#d7bc8e);
+  box-shadow:0 1px 2px #1c0e06,inset 0 0 3px #633e1e99;
+}
+.face h2 { top:4%; height:5%; font-size:6cqw; padding:0 1cqw 0 2cqw; border-radius:3cqw }
+h2 span { background:#c0b7a7; border-radius:50%; width:5.25cqw; text-align:center; line-height:5.25cqw; font-size:4.9cqw; box-shadow:0 1px 1px #20180c,inset 0 1px #fff9 }
+.type { top:55%; height:4.45%; padding:0 1.7cqw; font-size:4.3cqw }
+.type b { font-size:4.4cqw; letter-spacing:-.06em; color:#28190e }
+.face p {
+  top:60%; height:29%; padding:4.3cqw 4cqw; font-size:5.35cqw;
+  line-height:1.2; color:#100b05; background:#fff3d666;
+}
+.face small { top:90.6%; text-align:center; font-size:3.8cqw; font-weight:bold; color:#fff8df; text-shadow:0 1px 2px black,0 0 4px black }
+.card:focus-visible { outline:3px solid var(--mint); outline-offset:5px }
+@media(max-width:580px) {
+  nav { grid-template-columns:1fr; width:min(80vw,345px); gap:36px }
+  .card,.card:nth-child(2) { transform:none }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .sky { transform:translate(var(--sky-x,0%),var(--sky-y,0%)); transition:transform .9s ease-out }
+  .sky div { animation:drift 44s ease-in-out infinite alternate }
+  @keyframes drift { from { transform:translate(-3%,-1%) } to { transform:translate(3%,2%) } }
+  .face,.business { transition:transform .36s ease-out }
+  .card:hover .face,.card:focus-visible .face { transform:translateY(-2%) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) }
+  .business:hover { transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) }
+}
