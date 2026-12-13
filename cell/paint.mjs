@@ -35,10 +35,10 @@ float cloud(vec2 p){
   }
   return f;
 }
-vec3 regions(vec2 p){
-  vec2 q=vec2(noise(4.*p),noise(5.*p+3.));
-  vec2 st=p+.15*q;
-  return vec3(noise(3.8*st),noise(6.*st-7.),noise(12.*st+15.))-.5;
+vec3 ground(vec2 p){
+  vec2 q=vec2(noise(4.*p+13.),noise(5.*p+3.));
+  vec2 st=p+.16*q;
+  return vec3(noise(4.4*st),noise(7.*st-7.),noise(12.*st+15.))-.5;
 }
 `;
 
@@ -50,41 +50,51 @@ void main(){
   frag=vec4(a,cloud(p+14.)*.45,b,cloud(p*2.-12.)*.35);
 }`;
 
+export const remember = header + `
+uniform sampler2D past;
+uniform float flow;
+void main(){
+  vec2 d=1./size;
+  vec2 p=.5+(uv-.5)*(1.-.003*flow);
+  vec4 older=texture(past,p);
+  vec4 group=(texture(field,uv+d)+texture(field,uv-d)
+             +texture(field,uv+vec2(d.x,-d.y))+texture(field,uv+vec2(-d.x,d.y)))*.25;
+  frag=mix(older,group,.026);
+}`;
+
 export const evolve = header + `
 uniform sampler2D past;
 uniform vec3 brush;
-uniform float flow, variation, phase;
+uniform float flow, variation,phase;
 void main(){
   vec2 dx=vec2(1./size.x,0), dy=vec2(0,1./size.y);
-  vec2 p=.5+(uv-.5)*(1.-flow*.00013);
-  vec2 drift=vec2(sin(phase*1.3+uv.y*6.8),cos(phase+uv.x*5.));
-  vec3 local=regions(uv+.072*drift);
-  vec4 memory=texture(past,.5+(p-.5)*.974);
-  vec4 a=texture(field,p-dx), b=texture(field,p+dx);
-  vec4 c=texture(field,p-dy), d=texture(field,p+dy);
-
-  vec4 s=texture(field,p+vec2((d.y-c.y)+(d.x-c.x)*.18,
-                              (a.y-b.y)+(a.x-b.x)*.18)*flow*.55/size);
-  vec4 lap=(a+b+c+d)*.25-s;
-  vec4 h=tanh(memory*2.)*variation;
-
-  float climate=tanh(variation*(4.*local.x+2.*local.z+.6*h.y));
-  float births=tanh(variation*(4.*local.y+local.x-1.2*h.w));
+  vec2 p=.5+(uv-.5)*(1.-flow*.000126);
+  vec3 local=ground(uv+.085*vec2(sin(phase*1.3+uv.y*6.8),cos(phase+uv.x*5.)));
+  vec4 history=texture(past,p);
+  vec2 driftLocal=vec2(history.w,-history.y)*.026;
+  vec4 inherited=texture(past,.5+(p-.5)*.952+driftLocal);
+  vec4 a=texture(field,p-dx),b=texture(field,p+dx);
+  vec4 c=texture(field,p-dy),d=texture(field,p+dy);
+  vec4 corners=texture(field,p+dx+dy)+texture(field,p+dx-dy)
+              +texture(field,p-dx+dy)+texture(field,p-dx-dy);
+  vec2 drift=vec2((d.y-c.y)+(d.x-c.x)*.13,(a.y-b.y)+(a.x-b.x)*.13);
+  vec4 s=texture(field,p+drift*flow*.44/size);
+  vec4 lap=(4.*(a+b+c+d)+corners)*.05-s;
+  vec4 h=tanh(1.65*history+.76*inherited)*variation;
+  float climate=tanh(variation*(4.*local.x+2.*local.z+.67*inherited.x-.51*history.z+1.4*inherited.w));
+  float births=tanh(variation*(4.*local.y+local.z+1.6*inherited.z+.8*history.x-1.7*inherited.y));
   mat4 rates=mat4(
-    .062+.014*h.z+.016*births, .011+.003*births, .009*h.x, .0016,
-    -.085, -.012+.003*h.w, -.011, .002*h.x,
-    .008*h.z, .002*h.z, .108+.028*h.x-.031*h.y+.023*climate, .027,
-    .015, -.003, -.195, -.036+.007*h.y);
+    .064+.013*h.z+.018*births,.011+.003*births,.009*h.x,.0016,
+    -.085,-.012+.003*h.w,-.011,.002*h.x,
+    .008*h.z,.002*h.z,.098+.021*h.x-.026*h.y+.034*climate,.027,
+    .015,-.003,-.195,-.036+.007*h.y);
   vec4 reaction=rates*s;
   reaction.xz-=vec2(.073,.176)*s.xz*s.xz*s.xz;
   reaction.xz+=.003*h.yw;
-  reaction.x+=.009*climate+.005*births+.006*(noise(p*size*.034)-.5);
-  reaction.z+=.009*births+.007*(noise(uv*size*.41)-.5);
-  vec4 farField=texture(past,uv+vec2(3.*h.z,4.*h.x)/size);
-  reaction.z+=.015*(farField.y-memory.y);
-  reaction.x+=.007*(farField.w-memory.w);
-  reaction.x+=.012*h.z*h.z-.002;
-  vec4 next=s+lap*vec4(.31-.15*births,.88,.097-.035*climate,.90)+reaction;
+  reaction.x+=.003*climate+.002*births+.012*(noise(p*size*.019)-.5);
+  reaction.z+=.005*births+.007*(noise(uv*size*.41)-.5);
+  reaction.x+=.007*h.z*h.z-.003;
+  vec4 next=s+lap*vec4(.26-.13*births,.88,.092-.036*climate,.90)+reaction;
   if(brush.z>0.){
     vec2 v=(uv-brush.xy)*size/min(size.x,size.y);
     float paint=exp(-dot(v,v)*780.)*brush.z;
@@ -94,49 +104,41 @@ void main(){
 }`;
 
 export const display = header + `
-uniform int ink;
-vec3 pigments(float u){
-  vec3 a=vec3(.067,.042,.104), b=vec3(.25,.37,.62), c=vec3(.69,.89,1.),
-       d=vec3(1.,.97,.86), e=vec3(.93,.68,.23), f=vec3(.35,.21,.14);
-  if(ink==1){
-    a=vec3(.04,.025,.095); b=vec3(.33,.08,.36); c=vec3(1.,.35,.33);
-    d=vec3(1.,.91,.65); e=vec3(.41,.8,.72); f=vec3(.02,.23,.35);
-  }else if(ink==2){
-    a=vec3(.01,.06,.09); b=vec3(.015,.26,.24); c=vec3(.51,.79,.59);
-    d=vec3(.99,.99,.79); e=vec3(.72,.78,.13); f=vec3(.15,.22,.11);
-  }else if(ink==3){
-    a=vec3(.016); b=vec3(.13); c=vec3(.7); d=vec3(.99); e=vec3(.56); f=vec3(.21);
-  }
-  float v=fract(u)*6.;
-  return mix(mix(mix(mix(mix(mix(a,b,min(v,1.)),c,clamp(v-1.,0.,1.)),d,
-    clamp(v-2.,0.,1.)),e,clamp(v-3.,0.,1.)),f,clamp(v-4.,0.,1.)),a,clamp(v-5.,0.,1.));
-}
+uniform sampler2D past;
+uniform float hue, richness;
 void main(){
   vec4 s=texture(field,uv);
-  vec3 r=regions(uv);
-  float v=(.32+.16*r.y)*s.x+(.21-.12*r.x)*s.z+.63*s.y-.29*s.w;
-  float stain=.44*r.x-.47*r.y+.27*r.z;
-  float veinMap=v+.31*stain;
-  float veins=sin(24.*veinMap+3.2*s.z);
-  float wall=exp(-115.*s.x*s.x);
-  float outline=exp(-150.*(s.x+.155)*(s.x+.155));
-  float elevation=.068*wall+v+.016*veins+.008*sin(v*68.);
-  vec2 slope=vec2(dFdx(elevation),dFdy(elevation));
-  vec3 n=normalize(vec3(slope*min(size.x,size.y)*.043,1.));
+  vec4 h=texture(past,uv);
+  vec4 ancestor=texture(past,.5+(uv-.5)*.89);
+  vec4 change=s-h;
+  float v=dot(s,vec4(.35,.73,.27,-.49));
+  float shell=exp(-85.*s.x*s.x);
+  float core=dot(change,vec4(.53,.27,-.48,.46));
+  float edge=exp(-105.*(s.x+.115)*(s.x+.115));
+  float veins=sin(19.*v+3.4*s.z+4.*h.y)+.33*sin(58.*v-6.*s.z);
+  float elevation=v+.048*shell+.017*veins+.009*sin(v*58.);
+  vec2 tilt=vec2(dFdx(elevation),dFdy(elevation));
+  vec3 n=normalize(vec3(tilt*min(size.x,size.y)*.034,1.));
   float light=dot(n,normalize(vec3(-.48,.57,.87)));
-  vec3 base=pigments(.38+v+stain+.04*veins+.018*sin(78.*veinMap));
-  vec3 wash=pigments(.32+.38*s.z+stain+.7*s.w);
-  base=mix(base,wash,.23+.28*r.z);
-  if(ink==0){
-    float patina=smoothstep(-.16,.32,r.y+r.z*.4);
-    base=mix(base,base.bgr,.2*patina);
-    base+=vec3(.006,.09,.012)*smoothstep(-.24,.32,r.z);
-    base=mix(base,vec3(.96,.97,.96),.19*smoothstep(-.2,.3,s.z));
-  }
-  base=mix(base,ink==3?vec3(.04):vec3(.044,.026,.106),outline*.72);
-  base+=wall*vec3(.24);
-  vec3 color=base*(.87+.34*light)+.45*pow(max(0.,light),19.);
-  color=(color-.44)*1.15+.44;
-  color+=.10*(hash(gl_FragCoord.xy)-.5);
+  vec3 ink=vec3(
+    dot(h,vec4(1.2,-.48,.37,1.44)),
+    dot(h,vec4(-.95,1.3,-.63,-.31)),
+    dot(h,vec4(.21,-1.91,1.17,-.41)));
+  vec3 r=ground(uv);
+  vec3 hueFields=ink+ancestor.zxy*.66+ancestor.wyz*.59+r*1.67;
+  vec3 signal=sin(2.6*hueFields+vec3(s.z-s.y,s.w+s.x,-s.x-s.w)*1.17+seed*7.+vec3(.3,.74,1.41));
+  signal+=.63*cos(r.yzx*3.4+2.7*ancestor.yzx+4.1*vec3(s.y,-s.w,change.z)+vec3(0.,2.1,4.2));
+  float lum=.57+.315*sin(6.*v+core*2.+veins*.5)+.18*cos(12.*core+4.*s.y);
+  vec3 chroma=signal-dot(signal,vec3(.29,.55,.16));
+  vec3 axis=normalize(vec3(1.));
+  chroma=chroma*cos(hue)+cross(axis,chroma)*sin(hue)+axis*dot(axis,chroma)*(1.-cos(hue));
+  float pigmentNoise=noise(uv*size*.29+change.xz*6.)-.5;
+  float pigmentDensity=.72+.27*cos(4.*core+2.4*r.y)+.22*pigmentNoise;
+  vec3 pigment=lum+chroma*.19*pigmentDensity*richness;
+  pigment+=.13*pigmentNoise*(.25+abs(core));
+  pigment=mix(pigment,vec3(.035),edge*.77);
+  pigment+=shell*.21;
+  vec3 color=pigment*(.84+.31*light)+.25*pow(max(0.,light),21.);
+  color+=.064*(hash(gl_FragCoord.xy)-.5);
   frag=vec4(color,1.);
 }`;

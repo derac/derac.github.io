@@ -8,7 +8,9 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="/terminal.css">
     <link rel="stylesheet" href="loom.css">
-  </head>
+    <link rel="stylesheet" href="/phosphor.css">
+  <script type="module" src="/terminal.mjs"></script>
+</head>
   <body>
     <div id="app" class="app-shell">
       <header class="topbar">
@@ -17,13 +19,13 @@
           <span>Loom</span>
         </div>
         <div class="toolbar-group">
-          <button id="undoBtn" class="icon-btn" title="Undo" aria-label="Undo">↶</button>
-          <button id="redoBtn" class="icon-btn" title="Redo" aria-label="Redo">↷</button>
+          <button id="undoBtn" class="icon-btn" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3 11l6 6 M4 11h10q7 0 7 8"/></svg></button>
+          <button id="redoBtn" class="icon-btn" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l6 6-6 6 M20 11H10q-7 0-7 8"/></svg></button>
           <button id="playBtn" class="icon-btn" title="Play or pause time" aria-label="Pause">Ⅱ</button>
         </div>
         <div class="toolbar-group">
-          <button id="randomGraphBtn" class="icon-btn" title="Random Graph" aria-label="Random Graph">⚄︎</button>
-          <button id="randomParamsBtn" class="icon-btn" title="Randomize Parameters and Edges" aria-label="Randomize Parameters and Edges">⤨</button>
+          <button id="randomGraphBtn" class="icon-btn" title="Random Graph" aria-label="Random Graph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H21V21H3ZM7 7h.3M17 7h.3M12 12h.3M7 17h.3M17 17h.3"/></svg></button>
+          <button id="randomParamsBtn" class="icon-btn" title="Randomize Parameters and Edges" aria-label="Randomize Parameters and Edges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg></button>
           <button class="weave" popovertarget="weave" title="Random graph controls">Tune ▾</button>
           <label class="random-control global-speed-control" title="Global animation speed">
             <span class="random-control-label">Speed</span>
@@ -34,16 +36,16 @@
         <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="More controls">Menu</button>
         <div class="toolbar-spacer"></div>
         <div class="toolbar-group secondary-toolbar">
-          <button id="savePresetBtn" class="icon-btn" title="Save Preset" aria-label="Save Preset">⊞</button>
+          <button id="savePresetBtn" class="icon-btn" title="Save Preset" aria-label="Save Preset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h14l4 4v14H3ZM7 3v6h9V3M7 21v-7h10v7"/></svg></button>
           <button id="presetsBtn">Presets</button>
           <button id="cycleBtn" class="icon-btn" title="Start Preset Cycling" aria-label="Start Preset Cycling">▷</button>
         </div>
         <div class="toolbar-group secondary-toolbar">
-          <button id="exportBtn" class="icon-btn" title="Export" aria-label="Export">↓</button>
+          <button id="exportBtn" class="icon-btn" title="Export" aria-label="Export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
         </div>
         <div class="toolbar-group secondary-toolbar">
-          <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">⚙︎</button>
-          <button id="helpBtn" class="icon-btn" title="Help" aria-label="Help">?</button>
+          <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m5 0h9M3 18h9m5 0h4M7 4h5v4H7ZM12 16h5v4h-5Z"/></svg></button>
+          <button id="helpBtn" class="icon-btn" title="Help" aria-label="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 1 6 3.5q-2 1-2 4M12 19h.2M21.8 12A9.8 9.8 0 1 1 2.2 12a9.8 9.8 0 1 1 19.6 0"/></svg></button>
         </div>
       </header>
 

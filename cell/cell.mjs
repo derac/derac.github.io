@@ -4,7 +4,7 @@ import { createRenderer } from './renderer.mjs';
 const $ = id => document.getElementById(id);
 const canvas = $('painting');
 const clock = new Cadence();
-const params = { ink:0, variation:1, flow:.77, brush:[0,0,0] };
+const params = { hue:0, richness:1, variation:1, flow:.77, brush:[0,0,0] };
 let painting, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let dirty = true, maxPixels, pointer, lastFPS;
 
@@ -83,10 +83,13 @@ function start() {
   document.addEventListener('visibilitychange', () => { clock.reset(); refresh(); });
   $('play').onclick = () => { pause(playing); refresh(); };
   $('seed').onclick = () => { painting.reset(Math.random()*32); refresh(); };
-  $('ink').onchange = event => {
-    params.ink = event.target.selectedIndex;
-    const stops = ['#163980,#d9eeff,#fb9c04','#532361,#ff5759,#8ce9cf','#145b4a,#a2daa2,#d2dc37','#000,#888,#fff'];
-    document.querySelector('.ink span').style.background = 'linear-gradient(130deg,'+stops[params.ink]+')';
+  $('spectrum').onclick = () => {
+    params.hue = (params.hue+2.39996) % (2*Math.PI);
+    $('spectrum').style.setProperty('--turn',params.hue+'rad');
+    refresh();
+  };
+  $('richness').oninput = () => {
+    params.richness = +$('richness').value;
     refresh();
   };
   $('tune').onclick = () => {

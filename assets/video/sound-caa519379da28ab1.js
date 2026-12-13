@@ -1,6 +1,6 @@
 import {createKeyClicks} from './key-clicks-976c31633aa9d444.js';
 async function loadScore(context,file="gibson-techno.ogg"){
- const response=await fetch(`${new URL('../../',import.meta.url).href}assets/audio/${file}`);
+ const response=await fetch(`${new URL('../../',import.meta.url).href}assets/audio/${file}?mix=level-flight`);
  if(!response.ok)throw new Error('Score could not load');
  return context.decodeAudioData(await response.arrayBuffer());
 }
@@ -42,7 +42,7 @@ export function createSound(onFailure=()=>{},{loadBuffer=loadScore,loadPasses=lo
  function fail(){enabled=false;onFailure();}
  return {
   get running(){return context?.state==='running';},
-  async enable(value,rate=1){
+  async enable(value){
    if(disposed)return false;
    enabled=value;
    if(!value)stopFlight();
@@ -59,7 +59,7 @@ export function createSound(onFailure=()=>{},{loadBuffer=loadScore,loadPasses=lo
      loading=loadBuffer(context).then(buffer=>{
       if(disposed)return;
       source=context.createBufferSource();source.buffer=buffer;source.loop=true;
-      source.playbackRate.value=rate;source.connect(gain);source.start();
+      source.connect(gain);source.start();
      }).catch(error=>{loading=null;throw error;});
     }
     await Promise.all([resumed,loading]);
@@ -99,7 +99,6 @@ export function createSound(onFailure=()=>{},{loadBuffer=loadScore,loadPasses=lo
   },
   stopFlight,
   rate(schedule){
-   automate(source,schedule);
    automate(passes,schedule);
   },
   async suspend(hidden){try{if(context){if(hidden)await context.suspend();else await context.resume();}}catch{fail();}},

@@ -1,10 +1,13 @@
 const PREFIX = 'san-marcos-parking:' + self.registration.scope + ':';
-const SHELL = PREFIX + 'v3';
+const SHELL = PREFIX + 'v4';
 const SHELL_FILES = [
   './',
   './index.html',
   './favicon.svg',
   './parking-ui.css',
+  '/phosphor.css',
+  '/terminal.mjs',
+  '/assets/fonts/syncopate-bold.woff2',
   './vendor/leaflet/leaflet.css',
   './vendor/leaflet/leaflet.js',
   './vendor/leaflet/images/marker-icon.png',

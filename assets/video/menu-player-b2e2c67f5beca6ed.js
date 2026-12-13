@@ -1,4 +1,4 @@
-import {createSound} from './sound-75b39f7fa4a39d8d.js';
+import {createSound} from './sound-caa519379da28ab1.js';
 import {installAudioStart} from './audio-start-99e71e80e6ca4ddc.js';
 
 export function startMenu(keys,motion){

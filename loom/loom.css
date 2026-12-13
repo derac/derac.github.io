@@ -58,3 +58,8 @@ button:hover,select:hover,.primary-btn,.icon-btn.active { background:#223f37; bo
 .node-card.category-input { --node-accent:#ca99ff }
 .topbar { font:14px var(--mono) }
 .topbar button { font-family:system-ui,sans-serif }
+.brand>span { display:block; line-height:1.7; padding-left:20px }
+.toolbar-group .icon-btn svg { height:18px; width:18px; stroke:currentColor; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
+.panel-header,.history-header { text-shadow:1px 0 #ca53b5a0,-1px 0 #2eecff6e,0 0 6px #3bffae77 }
+@media(max-width:520px) { .brand>span:last-child { display:none } }
+@media(min-width:901px) and (max-width:980px) { .brand>span { padding-left:0 } }
