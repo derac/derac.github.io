@@ -1,0 +1,306 @@
+{
+  "regions": [
+    {
+      "key": "kwin-clicktile",
+      "href": "https://github.com/derac/kwin-clicktile",
+      "x": 0.5908203125,
+      "y": 0.09833333333333333,
+      "width": 0.37109375,
+      "height": 0.12916666666666668,
+      "left": 371.89732142857144,
+      "top": 105.56462585034014,
+      "pixelWidth": 212.05357142857144,
+      "pixelHeight": 43.231292517006736
+    },
+    {
+      "key": "snapdragin",
+      "href": "https://github.com/derac/Snapdragin",
+      "x": 0.5908203125,
+      "y": 0.2608333333333333,
+      "width": 0.37109375,
+      "height": 0.12916666666666668,
+      "left": 371.89732142857144,
+      "top": 159.9523809523809,
+      "pixelWidth": 212.05357142857144,
+      "pixelHeight": 43.23129251700678
+    },
+    {
+      "key": "cell",
+      "href": "https://derac.org/cell/",
+      "x": 0.5908203125,
+      "y": 0.42333333333333334,
+      "width": 0.37109375,
+      "height": 0.12916666666666668,
+      "left": 371.89732142857144,
+      "top": 214.34013605442172,
+      "pixelWidth": 212.05357142857144,
+      "pixelHeight": 43.23129251700678
+    },
+    {
+      "key": "loom",
+      "href": "https://derac.org/loom/",
+      "x": 0.5908203125,
+      "y": 0.5858333333333333,
+      "width": 0.37109375,
+      "height": 0.12916666666666668,
+      "left": 371.89732142857144,
+      "top": 268.72789115646253,
+      "pixelWidth": 212.05357142857144,
+      "pixelHeight": 43.23129251700681
+    },
+    {
+      "key": "san-marcos-parking",
+      "href": "https://derac.org/san-marcos-parking/",
+      "x": 0.5908203125,
+      "y": 0.7483333333333333,
+      "width": 0.37109375,
+      "height": 0.12916666666666668,
+      "left": 371.89732142857144,
+      "top": 323.1156462585034,
+      "pixelWidth": 212.05357142857144,
+      "pixelHeight": 43.23129251700692
+    }
+  ],
+  "projects": [
+    {
+      "name": "kwin-clicktile",
+      "title": "kwin-clicktile",
+      "href": "https://github.com/derac/kwin-clicktile",
+      "description": "Mouse-based tiling window manager for KDE"
+    },
+    {
+      "name": "snapdragin",
+      "title": "Snapdragin",
+      "href": "https://github.com/derac/Snapdragin",
+      "description": "Mouse-based tiling window manager for Windows"
+    },
+    {
+      "name": "cell",
+      "title": "Cell",
+      "href": "https://derac.org/cell/",
+      "description": "Realtime Turing diffusion visualizer"
+    },
+    {
+      "name": "loom",
+      "title": "Loom",
+      "href": "https://derac.org/loom/",
+      "description": "Graph-based shader visualizer"
+    },
+    {
+      "name": "san-marcos-parking",
+      "title": "San Marcos Parking",
+      "href": "https://derac.org/san-marcos-parking/",
+      "description": "Map of public parking in San Marcos"
+    }
+  ],
+  "keys": [
+    {
+      "time": 4,
+      "pan": -0.48522863324049403,
+      "level": 0.0604727199599911,
+      "speed": 0.91,
+      "sample": 0
+    },
+    {
+      "time": 7.9,
+      "pan": 0.5752987096302673,
+      "level": 0.041330851548975124,
+      "speed": 1.0738,
+      "sample": 2
+    }
+  ],
+  "format": "direct-webp-v1",
+  "background": "world-5f08425f2441830e.webp",
+  "backgroundStill": "world-still-15a7b0c55d2f81b8.webp",
+  "entries": [
+    {
+      "name": "kwin-clicktile",
+      "title": "kwin-clicktile",
+      "href": "https://github.com/derac/kwin-clicktile",
+      "description": "Mouse-based tiling window manager for KDE",
+      "region": {
+        "key": "kwin-clicktile",
+        "href": "https://github.com/derac/kwin-clicktile",
+        "x": 0.5908203125,
+        "y": 0.09833333333333333,
+        "width": 0.37109375,
+        "height": 0.12916666666666668,
+        "left": 371.89732142857144,
+        "top": 105.56462585034014,
+        "pixelWidth": 212.05357142857144,
+        "pixelHeight": 43.231292517006736
+      },
+      "idle": "row-0-idle-bc0c76485b4e527c.webp",
+      "hover": "row-0-hover-12bbd919e9723606.webp"
+    },
+    {
+      "name": "snapdragin",
+      "title": "Snapdragin",
+      "href": "https://github.com/derac/Snapdragin",
+      "description": "Mouse-based tiling window manager for Windows",
+      "region": {
+        "key": "snapdragin",
+        "href": "https://github.com/derac/Snapdragin",
+        "x": 0.5908203125,
+        "y": 0.2608333333333333,
+        "width": 0.37109375,
+        "height": 0.12916666666666668,
+        "left": 371.89732142857144,
+        "top": 159.9523809523809,
+        "pixelWidth": 212.05357142857144,
+        "pixelHeight": 43.23129251700678
+      },
+      "idle": "row-1-idle-45c4e0ee93fe6ecb.webp",
+      "hover": "row-1-hover-2b58b11ef5bc485a.webp"
+    },
+    {
+      "name": "cell",
+      "title": "Cell",
+      "href": "https://derac.org/cell/",
+      "description": "Realtime Turing diffusion visualizer",
+      "region": {
+        "key": "cell",
+        "href": "https://derac.org/cell/",
+        "x": 0.5908203125,
+        "y": 0.42333333333333334,
+        "width": 0.37109375,
+        "height": 0.12916666666666668,
+        "left": 371.89732142857144,
+        "top": 214.34013605442172,
+        "pixelWidth": 212.05357142857144,
+        "pixelHeight": 43.23129251700678
+      },
+      "idle": "row-2-idle-166644e755fe31fc.webp",
+      "hover": "row-2-hover-719c34107dc0104e.webp"
+    },
+    {
+      "name": "loom",
+      "title": "Loom",
+      "href": "https://derac.org/loom/",
+      "description": "Graph-based shader visualizer",
+      "region": {
+        "key": "loom",
+        "href": "https://derac.org/loom/",
+        "x": 0.5908203125,
+        "y": 0.5858333333333333,
+        "width": 0.37109375,
+        "height": 0.12916666666666668,
+        "left": 371.89732142857144,
+        "top": 268.72789115646253,
+        "pixelWidth": 212.05357142857144,
+        "pixelHeight": 43.23129251700681
+      },
+      "idle": "row-3-idle-df46e5f06c5b4299.webp",
+      "hover": "row-3-hover-cd543943f4222d7a.webp"
+    },
+    {
+      "name": "san-marcos-parking",
+      "title": "San Marcos Parking",
+      "href": "https://derac.org/san-marcos-parking/",
+      "description": "Map of public parking in San Marcos",
+      "region": {
+        "key": "san-marcos-parking",
+        "href": "https://derac.org/san-marcos-parking/",
+        "x": 0.5908203125,
+        "y": 0.7483333333333333,
+        "width": 0.37109375,
+        "height": 0.12916666666666668,
+        "left": 371.89732142857144,
+        "top": 323.1156462585034,
+        "pixelWidth": 212.05357142857144,
+        "pixelHeight": 43.23129251700692
+      },
+      "idle": "row-4-idle-2691dbac30590342.webp",
+      "hover": "row-4-hover-79c63c4d73d7cd32.webp"
+    }
+  ],
+  "backdrop": "ink-backdrop-29ff9c9533ebdfbb.webp",
+  "folders": "folders-db19fc3a17e65a18.webp",
+  "assets": {
+    "world-5f08425f2441830e.webp": {
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 480
+    },
+    "world-still-15a7b0c55d2f81b8.webp": {
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 480
+    },
+    "ink-backdrop-29ff9c9533ebdfbb.webp": {
+      "x": 0,
+      "y": 1,
+      "width": 636,
+      "height": 478
+    },
+    "folders-db19fc3a17e65a18.webp": {
+      "x": 5,
+      "y": 0,
+      "width": 633,
+      "height": 480
+    },
+    "row-0-idle-bc0c76485b4e527c.webp": {
+      "x": 3,
+      "y": 1,
+      "width": 635,
+      "height": 471
+    },
+    "row-0-hover-12bbd919e9723606.webp": {
+      "x": 4,
+      "y": 1,
+      "width": 633,
+      "height": 479
+    },
+    "row-1-idle-45c4e0ee93fe6ecb.webp": {
+      "x": 2,
+      "y": 2,
+      "width": 637,
+      "height": 477
+    },
+    "row-1-hover-2b58b11ef5bc485a.webp": {
+      "x": 2,
+      "y": 0,
+      "width": 638,
+      "height": 477
+    },
+    "row-2-idle-166644e755fe31fc.webp": {
+      "x": 5,
+      "y": 6,
+      "width": 633,
+      "height": 472
+    },
+    "row-2-hover-719c34107dc0104e.webp": {
+      "x": 0,
+      "y": 1,
+      "width": 636,
+      "height": 479
+    },
+    "row-3-idle-df46e5f06c5b4299.webp": {
+      "x": 7,
+      "y": 1,
+      "width": 626,
+      "height": 478
+    },
+    "row-3-hover-cd543943f4222d7a.webp": {
+      "x": 1,
+      "y": 0,
+      "width": 639,
+      "height": 480
+    },
+    "row-4-idle-2691dbac30590342.webp": {
+      "x": 5,
+      "y": 2,
+      "width": 635,
+      "height": 477
+    },
+    "row-4-hover-79c63c4d73d7cd32.webp": {
+      "x": 1,
+      "y": 2,
+      "width": 639,
+      "height": 478
+    }
+  },
+  "player": "menu-player-040b2dfd21ff8c74.js"
+}

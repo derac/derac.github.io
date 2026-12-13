@@ -6,10 +6,17 @@
     <meta name="theme-color" content="#020908" />
     <title>The Gibson</title>
     <link rel="icon" href="./favicon.ico" type="image/x-icon" />
-    <script type="module" crossorigin src="./assets/index-CM01cYFm.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CumoVkMK.css">
+    <script type="module" crossorigin src="./assets/index-zxLsSrVg.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CnuUTS1M.css">
   </head>
   <body data-state="static">
+    <script>
+      // Before the first paint, while the entry module is still downloading.
+      // Leave native links usable if scripts are disabled or the download stalls.
+      document.documentElement.classList.add('loading');
+      setTimeout(() => document.documentElement.classList.remove('loading'), 20000);
+    </script>
+    <div class="loader" role="status">Loading<span aria-hidden="true">...</span></div>
     <div id="world" aria-hidden="true"></div>
     <div class="data-wall" aria-hidden="true"></div>
     <div class="optics" aria-hidden="true"></div>

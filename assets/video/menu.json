@@ -93,9 +93,25 @@
       "description": "Map of public parking in San Marcos"
     }
   ],
+  "keys": [
+    {
+      "time": 4,
+      "pan": -0.48522863324049403,
+      "level": 0.0604727199599911,
+      "speed": 0.91,
+      "sample": 0
+    },
+    {
+      "time": 7.9,
+      "pan": 0.5752987096302673,
+      "level": 0.041330851548975124,
+      "speed": 1.0738,
+      "sample": 2
+    }
+  ],
   "format": "direct-webp-v1",
-  "background": "world-2e0e4ecb941a2939.webp",
-  "backgroundStill": "world-still-b9b23e8eb236a068.webp",
+  "background": "world-5f08425f2441830e.webp",
+  "backgroundStill": "world-still-15a7b0c55d2f81b8.webp",
   "entries": [
     {
       "name": "kwin-clicktile",
@@ -114,8 +130,8 @@
         "pixelWidth": 212.05357142857144,
         "pixelHeight": 43.231292517006736
       },
-      "idle": "row-0-idle-4b36baf2431a5ccd.webp",
-      "hover": "row-0-hover-f9d02acc2abaa2d9.webp"
+      "idle": "row-0-idle-bc0c76485b4e527c.webp",
+      "hover": "row-0-hover-12bbd919e9723606.webp"
     },
     {
       "name": "snapdragin",
@@ -134,8 +150,8 @@
         "pixelWidth": 212.05357142857144,
         "pixelHeight": 43.23129251700678
       },
-      "idle": "row-1-idle-65892e009af757e1.webp",
-      "hover": "row-1-hover-331e32219fb5be02.webp"
+      "idle": "row-1-idle-45c4e0ee93fe6ecb.webp",
+      "hover": "row-1-hover-2b58b11ef5bc485a.webp"
     },
     {
       "name": "cell",
@@ -154,8 +170,8 @@
         "pixelWidth": 212.05357142857144,
         "pixelHeight": 43.23129251700678
       },
-      "idle": "row-2-idle-863665a65f74f484.webp",
-      "hover": "row-2-hover-8e016aa48bc27a7a.webp"
+      "idle": "row-2-idle-166644e755fe31fc.webp",
+      "hover": "row-2-hover-719c34107dc0104e.webp"
     },
     {
       "name": "loom",
@@ -174,8 +190,8 @@
         "pixelWidth": 212.05357142857144,
         "pixelHeight": 43.23129251700681
       },
-      "idle": "row-3-idle-3d48e13bb4f1efaa.webp",
-      "hover": "row-3-hover-244756c4f72a9154.webp"
+      "idle": "row-3-idle-df46e5f06c5b4299.webp",
+      "hover": "row-3-hover-cd543943f4222d7a.webp"
     },
     {
       "name": "san-marcos-parking",
@@ -194,97 +210,97 @@
         "pixelWidth": 212.05357142857144,
         "pixelHeight": 43.23129251700692
       },
-      "idle": "row-4-idle-34eabe2d88ccadce.webp",
-      "hover": "row-4-hover-9e0ba30bd1bb9449.webp"
+      "idle": "row-4-idle-2691dbac30590342.webp",
+      "hover": "row-4-hover-79c63c4d73d7cd32.webp"
     }
   ],
-  "backdrop": "ink-backdrop-8fe63c84866f8546.webp",
-  "folders": "folders-aad328eb7b9e06ae.webp",
+  "backdrop": "ink-backdrop-29ff9c9533ebdfbb.webp",
+  "folders": "folders-db19fc3a17e65a18.webp",
   "assets": {
-    "world-2e0e4ecb941a2939.webp": {
+    "world-5f08425f2441830e.webp": {
       "x": 0,
       "y": 0,
       "width": 640,
       "height": 480
     },
-    "world-still-b9b23e8eb236a068.webp": {
+    "world-still-15a7b0c55d2f81b8.webp": {
       "x": 0,
       "y": 0,
       "width": 640,
       "height": 480
     },
-    "ink-backdrop-8fe63c84866f8546.webp": {
+    "ink-backdrop-29ff9c9533ebdfbb.webp": {
       "x": 0,
+      "y": 1,
+      "width": 636,
+      "height": 478
+    },
+    "folders-db19fc3a17e65a18.webp": {
+      "x": 5,
+      "y": 0,
+      "width": 633,
+      "height": 480
+    },
+    "row-0-idle-bc0c76485b4e527c.webp": {
+      "x": 3,
+      "y": 1,
+      "width": 635,
+      "height": 471
+    },
+    "row-0-hover-12bbd919e9723606.webp": {
+      "x": 4,
+      "y": 1,
+      "width": 633,
+      "height": 479
+    },
+    "row-1-idle-45c4e0ee93fe6ecb.webp": {
+      "x": 2,
+      "y": 2,
+      "width": 637,
+      "height": 477
+    },
+    "row-1-hover-2b58b11ef5bc485a.webp": {
+      "x": 2,
       "y": 0,
       "width": 638,
-      "height": 480
+      "height": 477
     },
-    "folders-aad328eb7b9e06ae.webp": {
-      "x": 4,
-      "y": 4,
-      "width": 636,
-      "height": 474
-    },
-    "row-0-idle-4b36baf2431a5ccd.webp": {
-      "x": 2,
-      "y": 1,
-      "width": 636,
+    "row-2-idle-166644e755fe31fc.webp": {
+      "x": 5,
+      "y": 6,
+      "width": 633,
       "height": 472
     },
-    "row-0-hover-f9d02acc2abaa2d9.webp": {
+    "row-2-hover-719c34107dc0104e.webp": {
+      "x": 0,
+      "y": 1,
+      "width": 636,
+      "height": 479
+    },
+    "row-3-idle-df46e5f06c5b4299.webp": {
+      "x": 7,
+      "y": 1,
+      "width": 626,
+      "height": 478
+    },
+    "row-3-hover-cd543943f4222d7a.webp": {
+      "x": 1,
+      "y": 0,
+      "width": 639,
+      "height": 480
+    },
+    "row-4-idle-2691dbac30590342.webp": {
       "x": 5,
       "y": 2,
-      "width": 629,
-      "height": 476
-    },
-    "row-1-idle-65892e009af757e1.webp": {
-      "x": 1,
-      "y": 12,
-      "width": 639,
-      "height": 464
-    },
-    "row-1-hover-331e32219fb5be02.webp": {
-      "x": 1,
-      "y": 1,
       "width": 635,
       "height": 477
     },
-    "row-2-idle-863665a65f74f484.webp": {
-      "x": 5,
-      "y": 11,
-      "width": 633,
-      "height": 469
-    },
-    "row-2-hover-8e016aa48bc27a7a.webp": {
-      "x": 0,
-      "y": 0,
-      "width": 639,
-      "height": 477
-    },
-    "row-3-idle-3d48e13bb4f1efaa.webp": {
-      "x": 2,
-      "y": 3,
-      "width": 638,
-      "height": 477
-    },
-    "row-3-hover-244756c4f72a9154.webp": {
-      "x": 0,
+    "row-4-hover-79c63c4d73d7cd32.webp": {
+      "x": 1,
       "y": 2,
       "width": 639,
-      "height": 473
-    },
-    "row-4-idle-34eabe2d88ccadce.webp": {
-      "x": 2,
-      "y": 0,
-      "width": 636,
-      "height": 476
-    },
-    "row-4-hover-9e0ba30bd1bb9449.webp": {
-      "x": 3,
-      "y": 1,
-      "width": 634,
-      "height": 479
+      "height": 478
     }
   },
-  "player": "menu-player-8ddcfc5f8dbd3913.js"
+  "player": "menu-player-040b2dfd21ff8c74.js"
 }
