@@ -101,7 +101,7 @@ function comboFromEvent(event) {
   const parts = [];
   if (event.ctrlKey || event.metaKey) parts.push("Ctrl");
   if (event.altKey) parts.push("Alt");
-  if (event.shiftKey) parts.push("Shift");
+  if (event.shiftKey && event.key !== "?") parts.push("Shift");
   const key = normalizeKey(event.key);
   if (!key) return "";
   if (!["Control", "Alt", "Shift", "Meta"].includes(key)) parts.push(key);

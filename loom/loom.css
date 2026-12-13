@@ -1,0 +1,53 @@
+:root {
+  --bg:#0a0e0e;
+  --panel:var(--slate);
+  --panel-2:#181e1d;
+  --panel-3:#222c2b;
+  --line-bright:#718d83;
+  --text:var(--paper);
+  --muted:#abbab4;
+  --accent:var(--mint);
+  --accent-2:#e3cf90;
+  --type-scalar:#99dcca;
+}
+input { accent-color:var(--mint) }
+button,select,.topbar { background:var(--panel-2) }
+button:hover,select:hover,.primary-btn,.icon-btn.active { background:#223f37; border-color:var(--line-bright) }
+.topbar { font-size:14px; background:var(--slate); gap:10px }
+.brand { min-width:0; font:italic 26px Georgia,serif; margin-right:6px; gap:2px }
+.studio-home { min-width:32px; height:32px }
+#playBtn { background:var(--mint);color:var(--slate);font-weight:700 }
+.topbar button { border-radius:9px }
+#randomGraphBtn { font-size:22px }
+#weave { position:fixed; inset:50px auto auto clamp(10px,20vw,300px); margin:0; padding:14px 18px }
+#weave label { display:grid; grid-template-columns:90px 110px 30px; height:36px }
+#weave input { width:100% }
+#weave span:last-child { text-align:right }
+.panel, .modal-card { border-radius:14px }
+.panel-header,.history-header { font:12px var(--mono); letter-spacing:.02em; color:var(--mint) }
+.panel-meta,#historyMeta { font:11px var(--mono); color:var(--muted); letter-spacing:0 }
+.graph-viewport { background:radial-gradient(circle,#bbfddd30 1px,transparent 1.3px) 0 0/19px 19px,#0b1110 }
+.node-card { border-color:#30413d; border-left-color:var(--node-accent); background:var(--panel-2); border-radius:11px }
+.node-header { background:linear-gradient(110deg,color-mix(in srgb,var(--node-accent) 17%,var(--panel)),var(--panel-2));border-radius:10px 10px 0 0 }
+.node-card.selected { border-color:var(--mint); box-shadow:0 0 0 2px #a6f5ce33,0 10px 28px #0005 }
+.mobile-edit-toggle { background:linear-gradient(90deg,#163631,#1f272b); color:var(--mint) }
+.modal-card.studio-guide { padding:0; height:auto; max-width:380px }
+.studio-guide .modal-head { font:italic 28px Georgia,serif; background:none }
+.studio-guide .modal-body { color:var(--paper); padding:4px 20px 20px }
+.studio-guide .help-content { display:block; line-height:1.55 }
+@media(min-width:901px) and (max-width:1010px) {
+  .topbar { gap:6px }
+  .global-speed-control input { width:60px }
+}
+@media(max-width:900px) {
+  .weave { display:none }
+  .topbar { gap:5px }
+}
+@media(max-width:520px) {
+  .brand { margin-right:0 }
+}
+@media(max-width:355px) {
+  .toolbar-group { gap:2px }
+  .topbar { padding-inline:4px }
+}
+.studio-guide .help-content p + p { margin-top:12px }

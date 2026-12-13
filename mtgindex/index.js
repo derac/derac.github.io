@@ -3,6 +3,16 @@ const isChromium = /(?:Chrome|Chromium|CriOS)\//.test(navigator.userAgent)
   && !/(?:Firefox|FxiOS)\//.test(navigator.userAgent);
 document.documentElement.classList.toggle("is-chromium", isChromium);
 
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const skyFallback = document.querySelector(".liquid-fallback");
+window.addEventListener("pointermove", event => {
+  if (motion.matches) return;
+  const x = .5 - event.clientX / innerWidth;
+  const y = .5 - event.clientY / innerHeight;
+  const sky = document.body.classList.contains("webgl-ready") ? canvas : skyFallback;
+  sky.style.transform = "translate3d(" + x * 5 + "%," + y * 5 + "%,0) scale(1.065)";
+}, { passive:true });
+
 const pendingSplats = [];
 const pointerState = new Map();
 const pointerDyePolarity = new Map();
@@ -694,7 +704,13 @@ if (muteButton) {
     event.preventDefault();
     evadeMuteButton(event);
   });
-  muteButton.addEventListener("click", (event) => event.preventDefault());
+  muteButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (event.detail === 0) toggleSiteMute();
+  });
+  window.addEventListener("keydown", event => {
+    if (event.code === "KeyM" && !event.repeat && !event.metaKey && !event.altKey && !event.ctrlKey) toggleSiteMute();
+  });
   window.addEventListener("resize", () => {
     muteOffsetX = 0;
     muteOffsetY = 0;
@@ -1372,9 +1388,9 @@ function startFluidSimulation() {
       float waveB = sin((-vUv.x + vUv.y * 2.0) * 6.283 - uSeed * 0.73) * 0.22;
       float organicDrift = (patchA * 0.68 + patchB * 0.32 - 0.5) * 0.3;
       float whiteField = waveA + waveB + organicDrift;
-      float whiteMix = smoothstep(-0.09, 0.09, whiteField);
-      float blueClouds = 0.01 + cloudShape * 0.32;
-      float whiteClouds = 0.48 + cloudShape * 0.62;
+      float whiteMix = smoothstep(-0.27, 0.26, whiteField);
+      float blueClouds = 0.025 + cloudShape * 0.52;
+      float whiteClouds = 0.32 + cloudShape * 0.88;
       float density = mix(blueClouds, whiteClouds, whiteMix);
 
       fragColor = vec4(density, 0.0, 0.0, 1.0);
@@ -1410,12 +1426,16 @@ function startFluidSimulation() {
 
     void main() {
       float density = clamp(bilerp(uDye, vUv, uTexelSize), 0.0, 1.4);
-      float cloud = smoothstep(0.13, 0.78, density);
+      float cloud = smoothstep(0.16, 0.79, density);
+      float overhead = texture(uDye, vUv + vec2(-0.015, 0.034)).r;
+      float rim = smoothstep(0.01, 0.26, density - overhead);
 
-      vec3 horizonBlue = vec3(0.54, 0.76, 0.91);
-      vec3 highSkyBlue = vec3(0.34, 0.64, 0.86);
+      vec3 horizonBlue = vec3(0.71, 0.84, 0.94);
+      vec3 highSkyBlue = vec3(0.19, 0.51, 0.83);
       vec3 sky = mix(horizonBlue, highSkyBlue, smoothstep(0.0, 1.0, vUv.y));
-      vec3 cloudWhite = vec3(0.98, 0.99, 1.0);
+      vec3 shadow = mix(vec3(1.0, 0.984, 0.956), vec3(0.73, 0.82, 0.93), smoothstep(0.37, 1.05, overhead));
+      vec3 cloudWhite = mix(shadow, vec3(1.0, 1.0, 0.975), rim);
+      sky += vec3(0.17,0.105,0.04) * exp(-5.0 * distance(vUv,vec2(.23,.76)));
       vec3 color = mix(sky, cloudWhite, 0.035 + cloud * 0.94);
 
       fragColor = vec4(color, 1.0);
@@ -1837,7 +1857,7 @@ function startFluidSimulation() {
   function frame(now) {
     frameRequest = 0;
 
-    if (now - lastDraw < frameInterval) {
+    if (now - lastDraw < frameInterval - 1) {
       schedule();
       return;
     }

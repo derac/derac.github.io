@@ -144,7 +144,7 @@ class AppUI {
 
   render() {
     const state = this.store.getState();
-    setText(this.elements.playBtn, state.time.playing ? "⏸️" : "▶️");
+    setText(this.elements.playBtn, state.time.playing ? "Ⅱ" : "▷");
     setAttr(this.elements.playBtn, "aria-label", state.time.playing ? "Pause" : "Play");
     if (this.elements.playBtn) this.elements.playBtn.title = state.time.playing ? "Pause" : "Play";
     this.renderCycleState(state.presets.cycle);

@@ -125,7 +125,7 @@ renderCycleControls() {
         <option value="shuffle">Shuffle Bag</option>
         <option value="sequential">Sequential</option>
       </select>
-      <button data-cycle-action="toggle" class="icon-btn ${cycle.enabled ? "primary-btn" : ""}" title="${cycle.enabled ? "Pause Preset Cycling" : "Start Preset Cycling"}" aria-label="${cycle.enabled ? "Pause Preset Cycling" : "Start Preset Cycling"}">${cycle.enabled ? "⏸️" : "▶️"}</button>
+      <button data-cycle-action="toggle" class="icon-btn ${cycle.enabled ? "primary-btn" : ""}" title="${cycle.enabled ? "Pause Preset Cycling" : "Start Preset Cycling"}" aria-label="${cycle.enabled ? "Pause Preset Cycling" : "Start Preset Cycling"}">${cycle.enabled ? "Ⅱ" : "▷"}</button>
     </div>
     <div class="field-row">
       <input type="number" min="1" max="300" step="0.5" data-cycle="seconds" value="${cycle.seconds}">
@@ -159,7 +159,7 @@ renderCycleControls() {
 renderCycleState(cycle = this.store.getState().presets.cycle) {
   const enabled = Boolean(cycle.enabled);
   const label = enabled ? "Pause Preset Cycling" : "Start Preset Cycling";
-  setText(this.elements.cycleBtn, enabled ? "⏸️" : "▶️");
+  setText(this.elements.cycleBtn, enabled ? "Ⅱ" : "▷");
   if (this.elements.cycleBtn) {
     this.elements.cycleBtn.title = label;
     this.elements.cycleBtn.setAttribute("aria-label", label);
@@ -170,7 +170,7 @@ renderCycleState(cycle = this.store.getState().presets.cycle) {
     const toggle = root.querySelector("[data-cycle-action]");
     if (status) status.textContent = enabled ? "enabled" : "disabled";
     if (toggle) {
-      toggle.textContent = enabled ? "⏸️" : "▶️";
+      toggle.textContent = enabled ? "Ⅱ" : "▷";
       toggle.title = label;
       toggle.setAttribute("aria-label", label);
       toggle.classList.toggle("primary-btn", enabled);
@@ -569,16 +569,11 @@ openHelp() {
   const body = document.createElement("div");
   body.className = "help-content";
   body.innerHTML = `
-    <section><h3>Graph</h3><p>Middle-click empty graph space to create nodes, middle-click an edge to insert a compatible operator, drag nodes by their headers, drag output ports to compatible input ports, and double-click an input port to disconnect it.</p></section>
-    <section><h3>Preview</h3><p>Left-drag pans the x/y plane. Mouse wheel zooms around the cursor. Right-click resets the preview.</p></section>
-    <section><h3>Presets</h3><p>Save graph states into browser storage, load them from the preset browser, or cycle them sequentially or with shuffle-bag playback.</p></section>
-    <section><h3>Transitions</h3><p>Preset changes use video-style transitions: crossfade, fade through black, wipe, or dissolve.</p></section>
-    <section><h3>Audio</h3><p>Select an Audio Input node to enable the microphone and choose the input device. The node outputs full level by default, or bass, mids, treble, focus, and beat bands.</p></section>
-    <section><h3>Export</h3><p>PNG exports the current preview. WebM records the live canvas, active preset cycling, transitions, and microphone audio when enabled.</p></section>
-    <section><h3>Random</h3><p>Depth and Breadth shape generated graphs. Edges fills compatible inputs, Randomness rewires existing edges, and Mutation controls how far parameter randomization moves from current values.</p></section>
-    <section><h3>Hotkeys</h3><p>Open Settings to rebind commands. Defaults include Ctrl+Z, Ctrl+Shift+Z, Space, Delete, R, Shift+R, F, Shift+F, Ctrl+S, and Home.</p></section>
+    <p>Connect nodes to weave a moving image. Choose a preset or roll the die to start.</p>
+    <p>Drag an output to an input. Select a node to change its settings. Drag the preview to pan and scroll to zoom.</p>
+    <p>Space pauses. F fills the screen.</p>
   `;
-  this.showModal("Help", body);
+  this.showModal("Loom", body);
 },
 
 showModal(title, body) {
@@ -586,7 +581,7 @@ showModal(title, body) {
   root.hidden = false;
   root.innerHTML = "";
   const card = document.createElement("div");
-  card.className = "modal-card";
+  card.className = body.classList.contains("help-content") ? "modal-card studio-guide" : "modal-card";
   const head = document.createElement("div");
   head.className = "modal-head";
   const titleEl = document.createElement("div");

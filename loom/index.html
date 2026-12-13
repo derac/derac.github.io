@@ -3,25 +3,51 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Field Loom</title>
+    <title>Loom</title>
     <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/studio.css">
+    <link rel="stylesheet" href="loom.css">
   </head>
   <body>
     <div id="app" class="app-shell">
       <header class="topbar">
         <div class="brand">
-          <img class="brand-mark" src="favicon.ico" alt="" aria-hidden="true">
-          <span>Field Loom</span>
+          <a class="studio-home" href="/visual-art/" aria-label="Visual art">←</a>
+          <span>Loom</span>
         </div>
         <div class="toolbar-group">
-          <button id="undoBtn" class="icon-btn" title="Undo" aria-label="Undo">↩️</button>
-          <button id="redoBtn" class="icon-btn" title="Redo" aria-label="Redo">↪️</button>
-          <button id="playBtn" class="icon-btn" title="Play or pause time" aria-label="Pause">⏸️</button>
+          <button id="undoBtn" class="icon-btn" title="Undo" aria-label="Undo">↶</button>
+          <button id="redoBtn" class="icon-btn" title="Redo" aria-label="Redo">↷</button>
+          <button id="playBtn" class="icon-btn" title="Play or pause time" aria-label="Pause">Ⅱ</button>
         </div>
         <div class="toolbar-group">
-          <button id="randomGraphBtn" class="icon-btn" title="Random Graph" aria-label="Random Graph">🎲</button>
-          <button id="randomParamsBtn" class="icon-btn" title="Randomize Parameters and Edges" aria-label="Randomize Parameters and Edges">🎛️</button>
+          <button id="randomGraphBtn" class="icon-btn" title="Random Graph" aria-label="Random Graph">⚄︎</button>
+          <button id="randomParamsBtn" class="icon-btn" title="Randomize Parameters and Edges" aria-label="Randomize Parameters and Edges">⤨</button>
+          <button class="weave" popovertarget="weave" title="Random graph controls">Tune ▾</button>
+          <label class="random-control global-speed-control" title="Global animation speed">
+            <span class="random-control-label">Speed</span>
+            <input id="globalSpeedRange" type="range" min="0" max="3" step="0.1" value="1" aria-label="Global animation speed">
+            <span id="globalSpeedValue">1.0x</span>
+          </label>
+        </div>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="More controls">Menu</button>
+        <div class="toolbar-spacer"></div>
+        <div class="toolbar-group secondary-toolbar">
+          <button id="savePresetBtn" class="icon-btn" title="Save Preset" aria-label="Save Preset">⊞</button>
+          <button id="presetsBtn">Presets</button>
+          <button id="cycleBtn" class="icon-btn" title="Start Preset Cycling" aria-label="Start Preset Cycling">▷</button>
+        </div>
+        <div class="toolbar-group secondary-toolbar">
+          <button id="exportBtn" class="icon-btn" title="Export" aria-label="Export">↓</button>
+        </div>
+        <div class="toolbar-group secondary-toolbar">
+          <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">⚙︎</button>
+          <button id="helpBtn" class="icon-btn" title="Help" aria-label="Help">?</button>
+        </div>
+      </header>
+
+      <section id="weave" class="slab" popover aria-label="Random graph controls">
           <label class="random-control" title="Random graph depth">
             <span class="random-control-label">Depth</span>
             <input id="randomSizeRange" type="range" min="6" max="15" step="1" value="6" aria-label="Random graph depth">
@@ -47,28 +73,7 @@
             <input id="randomMutationRange" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Random parameter mutation amount">
             <span id="randomMutationValue">35%</span>
           </label>
-          <label class="random-control global-speed-control" title="Global animation speed">
-            <span class="random-control-label">Speed</span>
-            <input id="globalSpeedRange" type="range" min="0" max="3" step="0.1" value="1" aria-label="Global animation speed">
-            <span id="globalSpeedValue">1.0x</span>
-          </label>
-        </div>
-        <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="More controls">Menu</button>
-        <div class="toolbar-spacer"></div>
-        <div class="toolbar-group secondary-toolbar">
-          <button id="savePresetBtn" class="icon-btn" title="Save Preset" aria-label="Save Preset">💾</button>
-          <button id="presetsBtn">Presets</button>
-          <button id="cycleBtn" class="icon-btn" title="Start Preset Cycling" aria-label="Start Preset Cycling">▶️</button>
-        </div>
-        <div class="toolbar-group secondary-toolbar">
-          <button id="exportBtn" class="icon-btn" title="Export" aria-label="Export">⬇️</button>
-        </div>
-        <div class="toolbar-group secondary-toolbar">
-          <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">⚙️</button>
-          <button id="helpBtn" class="icon-btn" title="Help" aria-label="Help">❓</button>
-        </div>
-      </header>
-
+      </section>
       <main id="workspace" class="workspace mobile-edit-collapsed">
         <section class="preview-panel panel">
           <div class="panel-header">

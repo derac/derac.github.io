@@ -1,0 +1,45 @@
+:root {
+  color-scheme:dark;
+  --paper:#edf2e7;
+  --mint:#a5f7ce;
+  --slate:#121717;
+  --line:#e9fff025;
+  --glass:rgba(14,20,20,.92);
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+.slab,.studio-guide {
+  box-sizing:border-box;
+  color:var(--paper);
+  background:var(--glass);
+  font:14px system-ui,sans-serif;
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 10px 36px #0004,inset 0 1px 0 #fff1;
+  backdrop-filter:blur(18px);
+}
+.slab button,.slab select,.studio-home,.studio-help,.studio-guide button {
+  display:inline-grid;
+  place-items:center;
+  padding:0;
+  min-width:40px;
+  height:40px;
+  font:16px system-ui,sans-serif;
+  color:inherit;
+  background:transparent;
+  text-decoration:none;
+  cursor:pointer;
+  border:0;
+  border-radius:12px;
+}
+:is(.slab button,.studio-home,.studio-help,.studio-guide button):hover,.slab button[aria-expanded=true] {
+  color:var(--mint);
+  background:#adfdd81a;
+}
+:focus-visible { outline:2px solid var(--mint);outline-offset:2px }
+.studio-guide { width:min(360px,90vw);padding:24px;line-height:1.55 }
+.studio-guide::backdrop { background:#03090b70 }
+.studio-guide h2 { font:italic 34px Georgia,serif;margin:0 0 16px }
+.studio-guide a,.slab a:not(.studio-home) { color:var(--mint) }
+.studio-guide form { float:right;margin:-6px }
+.studio-guide button { font-size:24px }
+.studio-guide p:last-child { margin-bottom:0 }
