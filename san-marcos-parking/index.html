@@ -35,8 +35,6 @@
 .cache-header{display:flex;align-items:center;justify-content:space-between;gap:10px}.cache-header .source-stat{margin:0;flex:1}.cache-header .btn{white-space:nowrap}.info-content .refresh-status{color:#526981;max-width:none;white-space:normal;overflow:visible;margin:8px 0 0}.info-content .statrow{margin-top:14px}.emblem{display:flex;align-items:center;justify-content:center;flex-shrink:0}.emblem svg{display:block;width:25px;height:25px;fill:#fff}.filter-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.filter-head h2{margin:0}.filter-actions{display:flex;gap:5px}.filter-actions button{border:1px solid #d7e1eb;background:#f8fbfe;color:#42556c;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:700;min-width:40px}.filter-actions button:hover{background:#e8f2fa}@media(max-width:800px){.info-content .refresh-status{font-size:12px;max-width:none}.filter-actions button{min-width:44px;min-height:36px;font-size:12px}}
 </style>
 <link rel="stylesheet" href="./parking-ui.css">
-  <link rel="stylesheet" href="/phosphor.css">
-  <script type="module" src="/terminal.mjs"></script>
 </head>
 <body>
 <div class="shell">
@@ -157,7 +155,7 @@ function isAccessible(feature) {
 }
 
 function parkingKind(feature) {
-
+  // Older saved City records grouped accessible spaces under conditional parking.
   if (feature.source === 'city' && feature.kind === 'conditional' && isAccessible(feature)) {
     return parseLimit(feature.properties).kind;
   }
@@ -755,7 +753,7 @@ async function loadSavedStream(key) {
       return;
     }
   } catch {
-
+    // The bundled snapshot is usable when browser storage is unavailable.
   }
   try {
     const items = await readSnapshot(key);
@@ -763,7 +761,7 @@ async function loadSavedStream(key) {
     cacheTimes[key] = SNAPSHOT_AT;
     await withDeadline(saveStream(key, items, SNAPSHOT_AT), 8000, 'Local cache save');
   } catch {
-
+    // Live refresh can still supply data if the bundled copy could not be loaded.
   }
 }
 
